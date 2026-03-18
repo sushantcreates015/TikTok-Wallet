@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body data-page="admin">
+  <div class="page">
+    <div class="card admin-card">
+      <div id="adminLoginBox">
+        <h1>Admin Login</h1>
+        <p class="muted">Only admin can open the panel.</p>
+        <form id="adminLoginForm">
+          <label>Admin ID</label>
+          <input id="adminId" type="text" placeholder="Enter admin ID" required>
+          <label>Admin Password</label>
+          <input id="adminPass" type="password" placeholder="Enter admin password" required>
+          <button type="submit">Open Panel</button>
+        </form>
+        <p id="adminLoginMessage" class="message"></p>
+        
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="panel-head">
+          <div>
+            <h1>Admin Panel</h1>
+            <p class="muted">Create, renew, delete, and manage user access.</p>
+          </div>
+          <button id="adminLogoutBtn" class="secondary-btn" type="button">Admin Logout</button>
+        </div>
+
+        <form id="userForm">
+          <div class="grid">
+            <div>
+              <label>Username</label>
+              <input id="manageUsername" type="text" placeholder="Username" required>
+            </div>
+            <div>
+              <label>Password</label>
+              <input id="managePassword" type="text" placeholder="Password" required>
+            </div>
+            <div>
+              <label>Device limit</label>
+              <input id="deviceLimit" type="number" min="1" value="1" required>
+            </div>
+            <div>
+              <label>Minutes</label>
+              <input id="minutesLimit" type="number" min="0" value="0">
+            </div>
+            <div>
+              <label>Hours</label>
+              <input id="hoursLimit" type="number" min="0" value="0">
+            </div>
+            <div>
+              <label>Months</label>
+              <input id="monthsLimit" type="number" min="0" value="0">
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="submit">Save / Renew User</button>
+            <button id="clearFormBtn" class="secondary-btn" type="button">Clear</button>
+          </div>
+        </form>
+
+        <p id="adminMessage" class="message"></p>
+
+        <h2>Saved Users</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Device Limit</th>
+                <th>Time</th>
+                <th>Remaining</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+
+        <h2>Active Sessions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Device</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="auth.js"></script>
+</body>
+</html>

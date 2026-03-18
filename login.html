@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body data-page="login">
+  <div class="page">
+    <div class="card">
+      <h1>User Login</h1>
+      <p class="muted">Login with the username and password given by admin.</p>
+
+      <div class="contact-box">
+        <div class="insta-row">
+          <span class="insta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1"></circle>
+            </svg>
+          </span>
+          <div>
+            Contact admin for access<br>
+            Instagram: <strong>@fimpong34</strong>
+          </div>
+        </div>
+      </div>
+
+      <form id="loginForm">
+        <label>Username</label>
+        <input id="username" type="text" placeholder="Enter username" required>
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter password" required>
+        <button type="submit">Login</button>
+      </form>
+
+      <p id="loginMessage" class="message"></p>
+
+      <div id="sessionBox" class="session-box hidden">
+        <h2>Welcome</h2>
+        <p><strong>User:</strong> <span id="sessionUser">-</span></p>
+        <p><strong>Device:</strong> <span id="sessionDevices">-</span></p>
+        <p><strong>Animated time left:</strong> <span id="remainingTime">-</span></p>
+        <button id="goIndexBtn" type="button">Go to index</button>
+        <button id="logoutBtn" class="secondary-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+  <script src="auth.js"></script>
+</body>
+</html>
